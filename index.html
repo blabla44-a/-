@@ -561,7 +561,7 @@ function drawShop(){
  let h=sync()+'<div class="pn2"><div class="sh"><b>🛍️ 購物清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="col" aria-label="全部收合">↑</button><button data-a="exp" aria-label="全部展開">↓</button><button data-a="pst">批次貼上</button></div>';
  if(UI.pst)h+='<div style="padding:12px"><textarea id="pt" rows="4" style="width:100%" placeholder="一行一個商品，會加入下方選的群組"></textarea><button class="gb" data-a="pok" style="margin-top:8px">加入</button></div>';
  h+='<div class="ad"><input id="ng" placeholder="新增分類群組名稱..."><button class="gb" data-a="ag">新增群組</button></div>';
- h+='<div class="ai"><select id="ag">'+opts(SH.g,UI.cur)+'</select><input id="an" placeholder="商品名稱"><input id="aq" placeholder="數量／顏色／備註"><button class="nb" data-a="ai">+</button></div>';
+ h+='<div class="ai"><select id="ag">'+opts(SH.g,UI.cur)+'</select><input id="an" placeholder="商品名稱"><input id="aq" placeholder="數量/顏色/備註"><button class="nb" data-a="ai">+</button></div>';
  gl.forEach(([nm,v],gi)=>{
   const its=SH.it.filter(x=>x.g==v),op=OPN[v||"_"];
   h+='<div class="gp"><div class="gh" data-a="tg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
