@@ -42,7 +42,7 @@ input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var
 .td input{width:24px;height:24px;accent-color:var(--bl);flex:none}
 .td.on span{color:var(--mute);text-decoration:line-through}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--bg);border-top:3px solid var(--bl);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px 6px;gap:4px}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 8px 6px;gap:4px}
 nav button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:20px;padding:6px 0;font-size:11px;font-weight:700;color:var(--ink)}
 nav button span{display:block;font-size:20px;line-height:1.2}
 nav button[aria-current=true]{background:var(--tile)}
@@ -75,7 +75,7 @@ summary small{font-weight:400;color:var(--mute);margin-left:8px;font-size:14px}
 .gd{margin:2px 10px 12px 48px}.gd[hidden]{display:none}.gd p{margin:0 0 8px;font-size:12px}.gd .mut{font-size:11px}.gd a{margin-right:12px}.gd .btn{padding:5px 12px;font-size:12px}.gd a:not(.btn){color:var(--g);font-size:12px}
 
 :root{--gold:#CDBA83;--gt:#9A7B3A;--teal:#90332A;--rd:#C0402A;--nv:#5A2A22;--wm:#E6D9BC;--mr:#90332A}
-nav div{grid-template-columns:repeat(5,1fr)!important;padding:8px 4px 6px!important}
+nav div{grid-template-columns:repeat(6,1fr)!important;padding:8px 4px 6px!important}
 nav button{font-size:10px!important}nav button span{font-size:20px!important}
 .pn2{background:var(--row);border:2px solid var(--gold);border-radius:24px;overflow:hidden;margin-bottom:16px;position:relative}
 .sh{display:flex;align-items:center;gap:8px;padding:14px;border-bottom:2px dashed var(--gold)}
@@ -174,6 +174,19 @@ header h1{color:var(--g)}
 
 .gh .g-arr{color:var(--gt);font-size:12px;line-height:1}
 .rst-bar{padding:12px 14px 14px;border-top:2px dashed var(--gold);display:flex;justify-content:flex-end}
+
+.lug-list{display:flex;flex-direction:column;gap:8px;padding:10px 0}
+.lug-row{display:flex;align-items:center;gap:10px;border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;background:var(--row)}
+.lug-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--bl);flex:none;cursor:pointer}
+.lug-row .lug-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lug-row .lug-nm{font-size:13px;font-weight:500;color:var(--ink);word-break:break-word}
+.lug-row.dn .lug-nm{text-decoration:line-through;color:var(--mute)}
+.lug-row .lug-sub{font-size:11px;color:var(--mute)}
+.lug-row .lug-act{display:flex;align-items:center;gap:8px;flex:none;color:var(--mute)}
+.lug-row .lug-act button{all:unset;cursor:pointer;padding:2px 5px;font-size:13px;color:var(--mute);border-radius:6px}
+.lug-row .lug-act button:hover{background:var(--wm);color:var(--ink)}
+.lug-ed{padding:8px 12px 10px;margin:-4px 0 4px;border:1.5px dashed var(--gold);border-radius:12px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.lug-ed input{font-size:12px;padding:6px 10px}
 </style></head>
 <body><div class="wrap">
 <header><svg viewBox="0 0 32 32"><path d="M4 15 16 4l12 11M7 14v13h18V14M12 27v-8h8v8"/></svg><h1>2027 京都 • 大阪</h1><span class="dot"></span></header>
@@ -200,6 +213,7 @@ header h1{color:var(--g)}
 <div class="card li" id="list" style="padding:8px"></div>
 </section>
 <section id="t-shop" hidden><div id="shop"></div></section>
+<section id="t-lug" hidden><div id="lug"></div></section>
 <section id="t-exp" hidden><div id="exp"></div></section>
 <section id="t-sos" hidden>
 <div class="card"><div class="hd"><span class="tile">⚠️</span><h2>緊急聯絡</h2></div>
@@ -281,11 +295,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let di=0,si=0;
 const G={"Anko INN 鳳凰苑":"京都傳統町家整棟包租，木格子、榻榻米與庭院氛圍安靜，是這幾天在京都的據點。","東本願寺":"真宗大谷派本山，御影堂是世界最大級的木造建築之一，離京都站近，可免費參觀。","teamLab Biovortex Kyoto":"teamLab 在京都站附近的沉浸式數位藝術館，作品會隨人的移動而變化，建議事先購票。","京的燒肉處 弘 京都站前店":"京都站前的燒肉店，晚餐人潮多，建議先確認是否需要訂位。","京都友都八喜":"京都站前的大型電器量販店，樓上有 UNIQLO 與 GU，可順便採買。","まるき製パン所":"在地的老麵包店，早上人氣高，買麵包當早餐正適合。","清水寺・三年坂・二年坂":"清水舞台建在山坡上，是京都的代表景點；三年坂、二年坂是石板路老街，店家多，早上去人潮較少。","建仁寺":"京都最古老的禪寺之一，有雙龍圖天井畫與風神雷神圖屏風（展示為複製品），可做御守 DIY。","銀閣寺":"正式名稱慈照寺，是室町時代東山文化的代表，沙庭「銀沙灘」與苔庭很有名，外觀並沒有貼銀。","永觀堂":"以紅葉聞名的禪林寺，寺內的「回首阿彌陀佛」像姿態特別，冬季遊客較少。","南禪寺":"有氣勢十足的三門與紅磚水路閣，方丈庭園與天授庵庭園都值得停留。","八坂神社・祇園・花見小路":"八坂神社是祇園的守護神社，旁邊的花見小路是石板路茶屋街，傍晚氣氛最好，拍照請避免攔住行人。","京うな和 四条堺町":"鰻魚飯專門店，晚餐時段可能要排隊。","京都 いとおかし":"出發往二條城前的早餐或點心站，出發前先確認營業時間。","二條城":"德川家康興建、世界遺產，二之丸御殿的鶯聲地板走過會發出聲響，是特色之一。","ふくちあん":"二條城附近的拉麵午餐。","三十三間堂":"長約 120 公尺的木造大殿，內有 1,001 尊千手觀音立像與風神、雷神等守護像，場面震撼。","伏見稻荷大社":"全日本稻荷神社的總本社，以綿延的千本鳥居聞名；走到奧社奉拜所再回來約 1 到 1.5 小時。","鴨川":"市區的河岸散步路線，傍晚適合在河邊坐一會兒。","Yasubé お好み焼 やすべえ":"大阪燒店，可再順買 Onimaru 飯糰、逛 UNIQLO 京都。","京都站八條口":"KKday 巴士集合點，建議提早 15 分鐘到，並確認集合車牌與時間。","智恩寺":"祀奉文殊菩薩，是日本三大文殊之一，扇子詩籤與智慧餅是特色；旁邊有可旋轉的迴旋橋。","天橋立纜車":"登上 View Land 的「飛龍觀」，彎腰從兩腿間倒著看天橋立，像一條飛龍升天。","伊根舟屋":"沿海灣排列的船屋群，一樓停船、二樓住人，已列為傳統建築群保存地區；可搭灣內遊船欣賞。","牛たんの檸檬 大阪本店":"牛舌專門店，近鐵日本橋站旁，晚餐用。","Crystal EXE Nipponbashi":"大阪住宿據點，離黑門市場與難波都在步行範圍內。","Onigiri Gorichan 黑門市場店":"黑門市場內的飯糰名店，適合當早餐。","勝尾寺":"又稱「勝運寺」，境內各處擺放許願用的達摩；山門到本堂沿路有多處打卡點，請依路線慢慢逛。","Hokkai Sozai 回転寿司":"迴轉壽司午餐，位在箕面萱野一帶。","梅田購物":"梅田一帶商場集中，LUCUA、HEP FIVE 相距不遠，HEP FIVE 屋頂有紅色摩天輪。","自然とお肉 green":"以親子丼為主的餐廳，位在西梅田一帶。","心齋橋・道頓堀":"固力果跑跑人看板、螃蟹招牌與心齋橋筋商店街都在這一帶，夜景熱鬧。","丸福珈琲店 千日前本店":"1934 年創業的老字號喫茶店，以深焙咖啡聞名，適合出發去奈良前先吃早餐。","Kamameshi Chazuke GRANCHA":"提供釜飯與茶泡飯，位在奈良市區，午餐用。","中谷堂":"以高速搗麻糬表演聞名，現搗的艾草麻糬是招牌。","奈良公園・東大寺":"公園內自由放養許多鹿，可買鹿仙貝餵食；東大寺大佛殿供奉盧舍那佛，殿本身是世界最大級的木造建築之一。","春日大社・水谷茶屋":"朱紅色社殿與許多燈籠是特色，參道兩旁的石燈籠與迴廊上的吊燈籠很值得慢慢看。","若草山燒山祭":"每年一月第四個週六舉行，傍晚從飛火野取火、聖火行列走到山麓，之後有煙火與全山點火；人潮多，請預留時間卡位。","Tonkatsu Daiki とんかつ 大喜":"日本橋一帶的炸豬排店，午餐用。","石切商店街":"通往石切劔箭神社的參道老街，有糰子、仙貝、明石燒與麻糬等小吃。","石切劔箭神社":"當地人稱「石切さん」，以祈求疾病痊癒聞名，境內可看到「百度參」的信眾來回走動。","Harukas 300":"阿倍野 Harukas 的展望台，高約 300 公尺，可俯瞰大阪夜景，下方也有餐廳。","木津市場":"大阪南部的批發市場，早上有海鮮丼與壽司攤，逛完要趕往機場。"};
 /* tabs */
-const TABS=[["home","🏠","首頁"],["itin","📅","行程"],["shop","🛍️","購物"],["exp","💰","記帳"],["sos","⚠️","緊急"]];
+const TABS=[["home","🏠","首頁"],["itin","📅","行程"],["shop","🛍️","購物"],["lug","🧳","行李"],["exp","💰","記帳"],["sos","⚠️","緊急"]];
 function go(t){document.querySelectorAll("section").forEach(s=>s.hidden=s.id!="t-"+t);
  $("nav").innerHTML="";TABS.forEach(x=>{const b=document.createElement("button");b.innerHTML="<span>"+x[1]+"</span>"+x[2];
   if(x[0]==t)b.setAttribute("aria-current","true");if(x[0]=="sos")b.className="sos";b.onclick=()=>go(x[0]);$("nav").appendChild(b)});
- if(t=="itin")drawItin();if(t=="shop")drawShop();if(t=="exp")drawExp();scrollTo(0,0)}
+ if(t=="itin")drawItin();if(t=="shop")drawShop();if(t=="lug")drawLug();if(t=="exp")drawExp();scrollTo(0,0)}
 /* weather */
 function sunset(lat,lng,day){const r=Math.PI/180,lw=lng/15,t=day+(18-lw)/24,M=0.9856*t-3.289;let L=M+1.916*Math.sin(M*r)+0.02*Math.sin(2*M*r)+282.634;L=(L%360+360)%360;let RA=Math.atan(0.91764*Math.tan(L*r))/r;RA=(RA%360+360)%360;RA+=Math.floor(L/90)*90-Math.floor(RA/90)*90;RA/=15;const sd=0.39782*Math.sin(L*r),cd=Math.cos(Math.asin(sd)),cH=(Math.cos(90.833*r)-sd*Math.sin(lat*r))/(cd*Math.cos(lat*r)),H=Math.acos(cH)/r/15,T=H+RA-0.06571*t-6.622,m=Math.round((((T-lw+9)%24)+24)%24*60);return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
 const NW=new Date(),DOY=Math.floor((Date.UTC(NW.getFullYear(),NW.getMonth(),NW.getDate())-Date.UTC(NW.getFullYear(),0,0))/864e5);
@@ -512,7 +526,7 @@ if(!LG||!Array.isArray(LG.g)||!LG.g.length||!Array.isArray(LG.it)){
   LG={g:DEF_LUG_G.slice(),it:mkDefLug()};
   sv("lug1",LG);
 }
-let EX=ld("exp3",{e:[]}),OPN={Uniqlo:1,"證件/文件":1,"隨身":1,"藥袋":1,"盥洗用具":1},SEL={},UI={cur:"",bt:"",pst:0,lcur:"",lpst:0},EF="all",EP=0,ESM=0;
+let EX=ld("exp3",{e:[]}),OPN={Uniqlo:1},LOPN={"證件/文件":1,"隨身":1,"藥袋":1,"盥洗用具":1},UI={cur:"",bt:"",pst:0,lcur:"",lpst:0,led:""},EF="all",EP=0,ESM=0;
 const sl=()=>{if(!DB){sv("shop3",{g:SH.g,it:SH.it});sv("exp3",{e:EX.e})}sv("lug1",{g:LG.g,it:LG.it})};
 let tt=0;const toast=m=>{const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4000)};
 const wErr=e=>toast("無法儲存："+((e&&e.message)||"請確認有編輯權限"));
@@ -523,9 +537,9 @@ const addIt=(g,n,q)=>{const it={id:nid("shopItems"),g:g,n:n,q:q||"",p:"",m:"",i:
 const updIt=(id,p)=>{const it=SH.it.find(x=>x.id==id);if(!it)return;Object.assign(it,p);wr(()=>DB.doc("shopItems/"+id).update(p))};
 const delIt=id=>{SH.it=SH.it.filter(x=>x.id!=id);wr(()=>DB.doc("shopItems/"+id).delete())};
 const setG=()=>wr(()=>DB.doc("meta/shop").set({g:SH.g}));
-const addLugIt=(g,n,q)=>{const it={id:"lg_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),g:g,n:n,q:q||"",p:"",m:"",i:"",d:0,t:Date.now()};LG.it.push(it);sl()};
+const addLugIt=(g,n,q)=>{const it={id:"lg_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),g:g,n:n,q:q||"",m:"",d:0,t:Date.now()};LG.it.push(it);sl()};
 const updLugIt=(id,p)=>{const it=LG.it.find(x=>x.id==id);if(!it)return;Object.assign(it,p);sl()};
-const delLugIt=id=>{LG.it=LG.it.filter(x=>x.id!=id);sl()};
+const delLugIt=id=>{LG.it=LG.it.filter(x=>x.id!=id);if(UI.led==id)UI.led="";sl()};
 const resetLugChecks=()=>{LG.it.forEach(x=>{x.d=0});sl()};
 const resetShopChecks=()=>{SH.it.forEach(x=>{x.d=0;updIt(x.id,{d:0})});sl()};
 const addEx=x=>{x.id=nid("expenses");x.t=Date.now();EX.e.unshift(x);wr(()=>{const d=Object.assign({},x);delete d.id;return DB.doc("expenses/"+x.id).set(d)})};
@@ -537,51 +551,52 @@ const rdExp=()=>{if($("t-exp").hidden)return;if(busy($("exp"))){UI.dirty=1;retur
 const GL=()=>SH.g.map(n=>[n,n]).concat(SH.it.some(x=>!x.g)?[["未分類",""]]:[]);
 const LGL=()=>LG.g.map(n=>[n,n]).concat(LG.it.some(x=>!x.g)?[["未分類",""]]:[]);
 const opts=(list,v)=>[["未分類",""]].concat(list.map(n=>[n,n])).map(o=>'<option value="'+esc(o[1])+'"'+(o[1]==v?" selected":"")+">"+esc(o[0])+"</option>").join("");
-function renderListBlock(cfg){
- const{title,listObj,groups,groupList,openMap,curVal,pstOpen,pstId,pstBtn,ngId,agBtn,agSelId,anId,aqId,aiBtn,rstBtn,prefix}=cfg;
- const N=listObj.it.length,Dn=listObj.it.filter(x=>x.d).length;
- let h='<div class="pn2"><div class="sh"><b>'+title+'</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="'+prefix+'col" aria-label="全部收合">↑</button><button data-a="'+prefix+'exp" aria-label="全部展開">↓</button><button data-a="'+pstBtn+'">批次貼上</button></div>';
- if(pstOpen)h+='<div style="padding:12px"><textarea id="'+pstId+'" rows="4" style="width:100%" placeholder="一行一個項目，會加入下方選的群組"></textarea><button class="gb" data-a="'+prefix+'pok" style="margin-top:8px">加入</button></div>';
- h+='<div class="ad"><input id="'+ngId+'" placeholder="新增分類群組名稱..."><button class="gb" data-a="'+agBtn+'">新增群組</button></div>';
- h+='<div class="ai"><select id="'+agSelId+'">'+opts(groups,curVal)+'</select><input id="'+anId+'" placeholder="項目名稱"><input id="'+aqId+'" placeholder="數量／顏色／備註"><button class="nb" data-a="'+aiBtn+'">+</button></div>';
- groupList.forEach(([nm,v],gi)=>{
-  const its=listObj.it.filter(x=>x.g==v),op=openMap[v||"_"];
-  h+='<div class="gp"><div class="gh" data-a="'+prefix+'tg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
-   (v?'<button data-a="'+prefix+'up" data-v="'+gi+'"'+(gi==0?" disabled":"")+'>↑</button><button data-a="'+prefix+'dn" data-v="'+gi+'"'+(gi==groups.length-1?" disabled":"")+'>↓</button><i data-a="'+prefix+'dg" data-v="'+gi+'">×</i>':"")+"</div>";
+function drawShop(){
+ const N=SH.it.length,Dn=SH.it.filter(x=>x.d).length,gl=GL();
+ let h=sync()+'<div class="pn2"><div class="sh"><b>🛍️ 購物清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="col" aria-label="全部收合">↑</button><button data-a="exp" aria-label="全部展開">↓</button><button data-a="pst">批次貼上</button></div>';
+ if(UI.pst)h+='<div style="padding:12px"><textarea id="pt" rows="4" style="width:100%" placeholder="一行一個商品，會加入下方選的群組"></textarea><button class="gb" data-a="pok" style="margin-top:8px">加入</button></div>';
+ h+='<div class="ad"><input id="ng" placeholder="新增分類群組名稱..."><button class="gb" data-a="ag">新增群組</button></div>';
+ h+='<div class="ai"><select id="ag">'+opts(SH.g,UI.cur)+'</select><input id="an" placeholder="商品名稱"><input id="aq" placeholder="數量／顏色／備註"><button class="nb" data-a="ai">+</button></div>';
+ gl.forEach(([nm,v],gi)=>{
+  const its=SH.it.filter(x=>x.g==v),op=OPN[v||"_"];
+  h+='<div class="gp"><div class="gh" data-a="tg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
+   (v?'<button data-a="up" data-v="'+gi+'"'+(gi==0?" disabled":"")+'>↑</button><button data-a="dn" data-v="'+gi+'"'+(gi==SH.g.length-1?" disabled":"")+'>↓</button><i data-a="dg" data-v="'+gi+'">×</i>':"")+"</div>";
   if(op)h+='<div class="gr">'+its.map(x=>{
    const id=esc(x.id);
-   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="'+prefix+'di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="'+prefix+'img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="'+prefix+'ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已完成"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量／顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="預估/購買金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註（可貼商品連結）">'+esc(x.m||"")+"</textarea></div>";
+   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已購買"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量／顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="預估/購買金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註（可貼商品連結）">'+esc(x.m||"")+"</textarea></div>";
   }).join("")+"</div>";
   h+="</div>";
  });
- h+='<div class="rst-bar"><button class="sb" data-a="'+rstBtn+'">↺ 一鍵恢復未勾選</button></div></div>';
- return h;
+ h+='<div class="rst-bar"><button class="sb" data-a="srst">↺ 一鍵恢復未勾選</button></div></div>';
+ $("shop").innerHTML=h;
 }
-function drawShop(){
- const shopHtml=renderListBlock({
-  title:"🛍️ 購物清單",listObj:SH,groups:SH.g,groupList:GL(),openMap:OPN,
-  curVal:UI.cur,pstOpen:UI.pst,pstId:"pt",pstBtn:"pst",
-  ngId:"ng",agBtn:"ag",agSelId:"ag",anId:"an",aqId:"aq",aiBtn:"ai",
-  rstBtn:"srst",prefix:""
+function drawLug(){
+ const N=LG.it.length,Dn=LG.it.filter(x=>x.d).length,lgl=LGL();
+ let h=sync()+'<div class="pn2"><div class="sh"><b>🧳 行李準備清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="lcol" aria-label="全部收合">↑</button><button data-a="lexp" aria-label="全部展開">↓</button><button data-a="lpst">批次貼上</button></div>';
+ if(UI.lpst)h+='<div style="padding:12px"><textarea id="lpt" rows="4" style="width:100%" placeholder="一行一個行李項目，會加入下方選的群組"></textarea><button class="gb" data-a="lpok" style="margin-top:8px">加入</button></div>';
+ h+='<div class="ad"><input id="lng" placeholder="新增分類群組名稱..."><button class="gb" data-a="lag">新增群組</button></div>';
+ h+='<div class="ai"><select id="lag">'+opts(LG.g,UI.lcur)+'</select><input id="lan" placeholder="行李項目名稱"><input id="laq" placeholder="數量／備註（選填）"><button class="nb" data-a="lai">+</button></div>';
+ lgl.forEach(([nm,v],gi)=>{
+  const its=LG.it.filter(x=>x.g==v),op=LOPN[v||"_"];
+  h+='<div class="gp"><div class="gh" data-a="ltg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
+   (v?'<button data-a="lup" data-v="'+gi+'"'+(gi==0?" disabled":"")+'>↑</button><button data-a="ldn" data-v="'+gi+'"'+(gi==LG.g.length-1?" disabled":"")+'>↓</button><i data-a="ldg" data-v="'+gi+'">×</i>':"")+"</div>";
+  if(op)h+='<div class="lug-list">'+its.map(x=>{
+   const id=esc(x.id),sub=[x.q,x.m].filter(Boolean).join(" · "),ed=UI.led==x.id;
+   return '<div class="lug-row'+(x.d?" dn":"")+'"><input type="checkbox" data-a="lck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已準備"><div class="lug-txt"><span class="lug-nm">'+esc(x.n)+'</span>'+(sub?'<span class="lug-sub">'+esc(sub)+"</span>":"")+'</div><div class="lug-act"><button data-a="led" data-id="'+id+'" aria-label="編輯">✎</button><button data-a="ldi" data-id="'+id+'" aria-label="刪除">×</button></div></div>'+
+    (ed?'<div class="lug-ed"><input data-lf="n" data-id="'+id+'" placeholder="項目名稱" value="'+esc(x.n||"")+'"><input data-lf="q" data-id="'+id+'" placeholder="數量／規格" value="'+esc(x.q||"")+'"><input data-lf="m" data-id="'+id+'" placeholder="備註" value="'+esc(x.m||"")+'"></div>':"");
+  }).join("")+"</div>";
+  h+="</div>";
  });
- const lugHtml=renderListBlock({
-  title:"🧳 行李",listObj:LG,groups:LG.g,groupList:LGL(),openMap:OPN,
-  curVal:UI.lcur,pstOpen:UI.lpst,pstId:"lpt",pstBtn:"lpst",
-  ngId:"lng",agBtn:"lag",agSelId:"lag",anId:"lan",aqId:"laq",aiBtn:"lai",
-  rstBtn:"lrst",prefix:"l"
- });
- $("shop").innerHTML=sync()+shopHtml+lugHtml;
+ h+='<div class="rst-bar"><button class="sb" data-a="lrst">↺ 一鍵恢復未勾選</button></div></div>';
+ $("lug").innerHTML=h;
 }
 const rs=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(f)};
 $("shop").onclick=e=>{
  const t=e.target.closest("[data-a]");if(!t)return;
  const a=t.dataset.a,id=t.dataset.id,gi=+t.dataset.v;
- if(a=="img"||a=="limg")return;
- const isLug=a.startsWith("l")&&a!="lag"&&a!="lan"&&a!="laq"&&a!="lai";
- if(!isLug&&RO&&a!="col"&&a!="exp"&&a!="pst"&&a!="tg")return toast("目前是唯讀，無法編輯");
- const gl=GL(),lgl=LGL();
- if($("ag"))UI.cur=$("ag").value;
- if($("lag"))UI.lcur=$("lag").value;
+ if(a=="img")return;
+ if(RO&&a!="col"&&a!="exp"&&a!="pst"&&a!="tg")return toast("目前是唯讀，無法編輯");
+ const gl=GL();if($("ag"))UI.cur=$("ag").value;
  if(a=="col")OPN={};
  else if(a=="exp")gl.forEach(g=>OPN[g[1]||"_"]=1);
  else if(a=="pst")UI.pst=!UI.pst;
@@ -594,36 +609,44 @@ $("shop").onclick=e=>{
  else if(a=="ag"){const n=$("ng").value.trim();if(!n||SH.g.includes(n))return;SH.g.push(n);OPN[n]=1;setG()}
  else if(a=="ai"){const n=$("an").value.trim();if(!n)return;addIt(UI.cur,n,$("aq").value.trim());OPN[UI.cur||"_"]=1}
  else if(a=="srst")resetShopChecks();
- else if(a=="lcol")OPN={};
- else if(a=="lexp")lgl.forEach(g=>OPN[g[1]||"_"]=1);
+ drawShop();
+};
+$("lug").onclick=e=>{
+ const t=e.target.closest("[data-a]");if(!t)return;
+ const a=t.dataset.a,id=t.dataset.id,gi=+t.dataset.v;
+ const lgl=LGL();if($("lag"))UI.lcur=$("lag").value;
+ if(a=="lcol")LOPN={};
+ else if(a=="lexp")lgl.forEach(g=>LOPN[g[1]||"_"]=1);
  else if(a=="lpst")UI.lpst=!UI.lpst;
- else if(a=="lpok"){($("lpt").value||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(x=>addLugIt(UI.lcur,x));OPN[UI.lcur||"_"]=1;UI.lpst=0}
- else if(a=="ltg"){const k=lgl[gi][1]||"_";OPN[k]=!OPN[k]}
+ else if(a=="lpok"){($("lpt").value||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(x=>addLugIt(UI.lcur,x));LOPN[UI.lcur||"_"]=1;UI.lpst=0}
+ else if(a=="ltg"){const k=lgl[gi][1]||"_";LOPN[k]=!LOPN[k]}
  else if(a=="lup"||a=="ldn"){const j=a=="lup"?gi-1:gi+1;[LG.g[gi],LG.g[j]]=[LG.g[j],LG.g[gi]];sl()}
  else if(a=="ldg"){const n=LG.g[gi];LG.it.slice().forEach(x=>{if(x.g==n)updLugIt(x.id,{g:""})});LG.g.splice(gi,1);sl()}
  else if(a=="ldi")delLugIt(id);
+ else if(a=="led")UI.led=(UI.led==id?"":id);
  else if(a=="lck")updLugIt(id,{d:t.checked?1:0});
- else if(a=="lag"){const n=$("lng").value.trim();if(!n||LG.g.includes(n))return;LG.g.push(n);OPN[n]=1;sl()}
- else if(a=="lai"){const n=$("lan").value.trim();if(!n)return;addLugIt(UI.lcur,n,$("laq").value.trim());OPN[UI.lcur||"_"]=1}
+ else if(a=="lag"){const n=$("lng").value.trim();if(!n||LG.g.includes(n))return;LG.g.push(n);LOPN[n]=1;sl()}
+ else if(a=="lai"){const n=$("lan").value.trim();if(!n)return;addLugIt(UI.lcur,n,$("laq").value.trim());LOPN[UI.lcur||"_"]=1}
  else if(a=="lrst")resetLugChecks();
- drawShop();
+ drawLug();
 };
 const dbn={};
 $("shop").oninput=e=>{
- const f=e.target.dataset.f,id=e.target.dataset.id;if(!f||!id)return;
- const lugIt=LG.it.find(x=>x.id==id);
- if(lugIt){lugIt[f]=e.target.value;clearTimeout(dbn["l"+id+f]);dbn["l"+id+f]=setTimeout(()=>updLugIt(id,{[f]:lugIt[f]}),300);return}
- if(RO)return;
+ const f=e.target.dataset.f,id=e.target.dataset.id;if(!f||!id||RO)return;
  const it=SH.it.find(x=>x.id==id);if(!it)return;
  it[f]=e.target.value;clearTimeout(dbn[id+f]);dbn[id+f]=setTimeout(()=>updIt(id,{[f]:it[f]}),600);
+};
+$("lug").oninput=e=>{
+ const f=e.target.dataset.lf,id=e.target.dataset.id;if(!f||!id)return;
+ const it=LG.it.find(x=>x.id==id);if(!it)return;
+ if(f=="n"&&!e.target.value.trim())return;
+ it[f]=e.target.value;clearTimeout(dbn["l"+id+f]);dbn["l"+id+f]=setTimeout(()=>updLugIt(id,{[f]:it[f]}),300);
 };
 $("shop").onchange=e=>{
  const t=e.target;
  if(t.dataset.a=="img"&&t.files[0]){
   if(RO)return toast("目前是唯讀，無法編輯");
   const id=t.dataset.id;rs(t.files[0],u=>{updIt(id,{i:u});drawShop()});
- }else if(t.dataset.a=="limg"&&t.files[0]){
-  const id=t.dataset.id;rs(t.files[0],u=>{updLugIt(id,{i:u});drawShop()});
  }
 };
 $("shop").addEventListener("focusout",()=>{if(UI.dirty){UI.dirty=0;setTimeout(rdShop,80)}});
