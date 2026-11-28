@@ -532,7 +532,7 @@ if(!LG||!Array.isArray(LG.g)||!LG.g.length||!Array.isArray(LG.it)){
   LG={g:DEF_LUG_G.slice(),it:mkDefLug()};
   sv("lug1",LG);
 }else{LG.g=LG.g.filter(x=>x!=="@cosme");LG.it.forEach(x=>{if(x.g==="@cosme")x.g=""})}
-let EX=ld("exp3",{e:[]}),OPN={Uniqlo:1},LOPN={},UI={cur:"",bt:"",pst:0,lcur:"",lpst:0,led:""},EF="all",EP=0,ESM=0;
+let EX=ld("exp3",{e:[]}),OPN={},LOPN={},UI={cur:"",bt:"",pst:0,lcur:"",lpst:0,led:""},EF="all",EP=0,ESM=0;
 const sl=()=>{if(!DB){sv("shop3",{g:SH.g,it:SH.it});sv("exp3",{e:EX.e})}sv("lug1",{g:LG.g,it:LG.it})};
 let tt=0;const toast=m=>{const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4000)};
 const wErr=e=>toast("無法儲存："+((e&&e.message)||"請確認有編輯權限"));
