@@ -165,9 +165,12 @@ header h1{color:var(--g)}
 .eb button{border:2px solid var(--gold);background:var(--row);color:var(--ink);border-radius:8px;width:30px;height:26px;cursor:pointer}.eb button:disabled{opacity:.35}
 .eb label{display:flex;gap:4px;align-items:center}
 .eb input,.eb select{font:inherit;font-size:12px;border:2px solid var(--gold);border-radius:8px;background:var(--row);color:var(--ink);padding:2px 4px}
-.li .drag-h{cursor:grab;padding:0 4px;color:var(--mute);font-size:16px;touch-action:none;user-select:none}
-.li .dragging{opacity:.45}
-.li .drag-over{border-top:3px solid var(--bl)}
+.li button{flex-wrap:wrap}
+.li .drag-h{margin-left:auto;cursor:grab;padding:2px 6px;color:var(--mute);font-size:16px;border-radius:8px;touch-action:none;user-select:none;line-height:1.2}
+.li .drag-h:hover{background:var(--tile);color:var(--ink)}
+.li .dragging{background:var(--row)!important;border:2px solid var(--gold)!important;border-radius:16px;box-shadow:0 8px 20px rgba(43,38,35,.14);opacity:.96;position:relative;z-index:3}
+.li .dragging>button{background:var(--row)!important;border-radius:16px}
+.li .drag-over{border:2px dashed var(--g)!important;border-radius:16px;background:var(--card)}
 </style></head>
 <body><div class="wrap">
 <header><svg viewBox="0 0 32 32"><path d="M4 15 16 4l12 11M7 14v13h18V14M12 27v-8h8v8"/></svg><h1>2027 京都 • 大阪</h1><span class="dot"></span></header>
@@ -368,13 +371,11 @@ const pkOf=k=>{const a=k.split("-").map(Number),S=D[a[0]].s,i=a[1];return S[i].i
 Object.keys(TR).forEach(k=>{const q=pkOf(k);(PAIR[q]=PAIR[q]||{}).tr=TR[k]});
 Object.keys(AF).forEach(k=>{const q=pkOf(k),o=PAIR[q]=PAIR[q]||{};o.a=AF[k].a;o.b=AF[k].b});
 const tk=t=>/^\d{1,2}:\d{2}$/.test(t)?(+t.split(":")[0])*60+(+t.split(":")[1]):-1;
-let EDIT=false,RST=false;
 const savePlan=()=>{const t={};Object.keys(ALL).forEach(id=>{if(ALL[id][3]!=ALL[id].t0)t[id]=ALL[id][3]});sv("plan1",{v:NST,d:D.map(d=>d.s.map(p=>p.id)),t:t})};
 (()=>{const P=ld("plan1",null);if(!P||P.v!=NST||!P.d||P.d.length!=D.length)return;
  const seen={};P.d.forEach(a=>a.forEach(id=>seen[id]=1));if(Object.keys(seen).length!=NST)return;
  Object.keys(P.t||{}).forEach(id=>{if(ALL[id])ALL[id][3]=P.t[id]});
  D.forEach((d,k)=>{d.s=P.d[k].map(id=>ALL[id]).filter(Boolean)})})();
-const sortDay=k=>D[k].s.sort((a,b)=>tk(a[3])-tk(b[3]));
 const addMin=(t,m)=>{
   if(!/^\d{1,2}:\d{2}$/.test(t))return t;
   const [h,mm]=t.split(":").map(Number);
@@ -399,19 +400,7 @@ function moveAt(k,fromIdx,toIdx){
   savePlan();
   drawItin();
 }
-function mvStop(k,i,dir){moveAt(k,i,i+dir)}
-function setTime(k,i,v){const p=D[k].s[i];p[3]=v;sortDay(k);si=D[k].s.indexOf(p);savePlan();drawItin()}
-function toDay(k,i,k2){if(k2==k)return;if(D[k].s.length<=1){toast("每天至少要保留一個景點");drawItin();return}
- const p=D[k].s.splice(i,1)[0];D[k2].s.push(p);sortDay(k2);di=k2;si=D[k2].s.indexOf(p);savePlan();drawItin()}
-function resetPlan(){D.forEach(d=>{d.s=d.o.map(id=>ALL[id])});Object.keys(ALL).forEach(id=>{ALL[id][3]=ALL[id].t0});sv("plan1",null);si=0;drawItin()}
-function renderTb(){const t=$("tb");t.innerHTML="";const b=document.createElement("button");b.textContent=EDIT?"✓ 完成":"✏️ 調整行程";b.onclick=()=>{EDIT=!EDIT;RST=false;drawItin()};t.appendChild(b);
- if(EDIT){const r=document.createElement("button");r.textContent=RST?"確定還原？再按一次":"還原原行程";r.onclick=()=>{if(RST){RST=false;resetPlan()}else{RST=true;drawItin()}};t.appendChild(r)}}
-function editBar(k,i,p,n){const d=document.createElement("div");d.className="eb";
- const mb=(t,f,dis)=>{const b=document.createElement("button");b.textContent=t;b.disabled=!!dis;b.onclick=f;d.appendChild(b)};
- mb("↑",()=>mvStop(k,i,-1),i==0);mb("↓",()=>mvStop(k,i,1),i==n-1);
- const l=document.createElement("label");l.append("時間 ");
- if(/^\d{1,2}:\d{2}$/.test(p[3])){const t=document.createElement("input");t.type="time";t.value=p[3].padStart(5,"0");t.onchange=()=>{if(t.value)setTime(k,i,t.value)};l.appendChild(t)}else l.append(p[3]);d.appendChild(l);
- const l2=document.createElement("label");l2.append("移到 ");const s=document.createElement("select");D.forEach((x,j)=>{const o=document.createElement("option");o.value=j;o.textContent=x.l;if(j==k)o.selected=true;s.appendChild(o)});s.onchange=()=>toDay(k,i,+s.value);l2.appendChild(s);d.appendChild(l2);return d}
+function renderTb(){const t=$("tb");if(t)t.innerHTML=""}
 function drawItin(pin){
  const day=D[di],S=day.s;$("days").innerHTML="";
  D.forEach((x,i)=>{const b=document.createElement("button");b.setAttribute("aria-pressed",i==di);b.innerHTML="<b>"+x.l+"</b>"+x.d;b.onclick=()=>{di=i;si=0;drawItin()};$("days").appendChild(b)});
@@ -432,15 +421,18 @@ function drawItin(pin){
  const L=$("list");L.innerHTML="";renderTb();const FD=FL[di]||{},npre=(FD.pre||[]).length;(FD.pre||[]).forEach(e=>L.appendChild(flRow(e)));
  const rowEls=[];
  S.forEach((p,i)=>{const w=document.createElement("div"),b=document.createElement("button"),on=i==si;if(on)b.setAttribute("aria-current","true");
-  b.innerHTML='<span class="drag-h" title="拖拉移動">☰</span><span class="n" style="background:'+T[p[4]][1]+'">'+(i+1)+'</span><span class="t">'+p[3]+"</span><span></span>";
-  b.lastChild.textContent=p[0];if(STAY[p[0]]){const m=document.createElement("em");m.className="st";m.textContent=" "+STAY[p[0]];b.lastChild.appendChild(m)}
+  const titleSpan=document.createElement("span");titleSpan.textContent=p[0];
+  if(STAY[p[0]]){const m=document.createElement("em");m.className="st";m.textContent=" "+STAY[p[0]];titleSpan.appendChild(m)}
+  b.innerHTML='<span class="n" style="background:'+T[p[4]][1]+'">'+(i+1)+'</span><span class="t">'+p[3]+'</span>';
+  b.appendChild(titleSpan);
+  const hnd=document.createElement("span");hnd.className="drag-h";hnd.title="拖拉移動";hnd.textContent="☰";
+  b.appendChild(hnd);
   b.onclick=e=>{if(e.target.closest(".drag-h"))return;si=on?-1:i;drawItin()};
   w.draggable=true;
   w.ondragstart=e=>{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i));w.classList.add("dragging")};
   w.ondragend=()=>{w.classList.remove("dragging");rowEls.forEach(el=>el.classList.remove("drag-over"))};
   w.ondragover=e=>{e.preventDefault();rowEls.forEach(el=>el.classList.remove("drag-over"));w.classList.add("drag-over")};
   w.ondrop=e=>{e.preventDefault();const fromIdx=+e.dataTransfer.getData("text/plain");rowEls.forEach(el=>el.classList.remove("drag-over"));if(!isNaN(fromIdx)&&fromIdx!==i)moveAt(di,fromIdx,i)};
-  const hnd=b.querySelector(".drag-h");
   hnd.onpointerdown=e=>{
    e.preventDefault();hnd.setPointerCapture(e.pointerId);w.classList.add("dragging");
    let targetIdx=i;
@@ -464,7 +456,7 @@ function drawItin(pin){
    hnd.addEventListener("pointerup",onUp);
    hnd.addEventListener("pointercancel",onUp);
   };
-  w.appendChild(b);rowEls.push(w);if(EDIT)w.appendChild(editBar(di,i,p,S.length));
+  w.appendChild(b);rowEls.push(w);
   if(on){const g=document.createElement("div");g.className="gd";const I=INFO[di+":"+p[0]]||INFO[p[0]]||["",""];const q=document.createElement("p");q.textContent=I[0];const r=document.createElement("p");r.className="mut";r.textContent=I[1];
    const a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";a.textContent="Google 地圖";a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p[0]+" 日本");if(I[0])g.append(q);if(I[1])g.append(r);g.append(a);w.appendChild(g)}
   const nx=S[i+1],PK=p.id+">"+(nx?nx.id:"END"),PR=PAIR[PK]||{},TRS=PR.tr||((nx&&!ADJ[PK])?[["🧭","導航","","前往下一站"]]:[]);(PR.a||[]).forEach(e=>w.appendChild(flRow(e)));
