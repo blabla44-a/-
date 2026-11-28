@@ -280,8 +280,38 @@ function go(t){document.querySelectorAll("section").forEach(s=>s.hidden=s.id!="t
 /* weather */
 function sunset(lat,lng,day){const r=Math.PI/180,lw=lng/15,t=day+(18-lw)/24,M=0.9856*t-3.289;let L=M+1.916*Math.sin(M*r)+0.02*Math.sin(2*M*r)+282.634;L=(L%360+360)%360;let RA=Math.atan(0.91764*Math.tan(L*r))/r;RA=(RA%360+360)%360;RA+=Math.floor(L/90)*90-Math.floor(RA/90)*90;RA/=15;const sd=0.39782*Math.sin(L*r),cd=Math.cos(Math.asin(sd)),cH=(Math.cos(90.833*r)-sd*Math.sin(lat*r))/(cd*Math.cos(lat*r)),H=Math.acos(cH)/r/15,T=H+RA-0.06571*t-6.622,m=Math.round((((T-lw+9)%24)+24)%24*60);return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
 const NW=new Date(),DOY=Math.floor((Date.UTC(NW.getFullYear(),NW.getMonth(),NW.getDate())-Date.UTC(NW.getFullYear(),0,0))/864e5);
-[["京都",35.0116,135.7681,"🌥️","多雲","6°","2° / 9°"],["大阪",34.6937,135.5023,"☀️","晴天","8°","3° / 10°"],["奈良",34.6851,135.8048,"🌧️","小雨","4°","1° / 7°"]].forEach(w=>{
- $("wx").insertAdjacentHTML("beforeend",'<div class="wr"><div><b>'+w[0]+"</b> "+w[3]+" "+w[4]+" 現在 "+w[5]+"</div><small>今天 "+w[6]+" · 🌇 "+sunset(w[1],w[2],DOY)+"</small></div>")});
+const WXCITIES=[
+  ["京都",35.0116,135.7681,"🌥️","多雲","6°","2° / 9°"],
+  ["大阪",34.6937,135.5023,"☀️","晴天","8°","3° / 10°"],
+  ["奈良",34.6851,135.8048,"🌧️","小雨","4°","1° / 7°"]
+];
+const wxDesc=c=>{
+  if(c===0)return["☀️","晴天"];
+  if(c<=3)return["🌥️","多雲"];
+  if(c<=48)return["🌫️","起霧"];
+  if(c<=67||c<=82)return["🌧️","下雨"];
+  if(c<=77||c<=86)return["❄️","降雪"];
+  if(c>=95)return["⛈️","雷雨"];
+  return["🌥️","多雲"];
+};
+function renderWx(list){
+  $("wx").innerHTML="";
+  list.forEach(w=>{
+    $("wx").insertAdjacentHTML("beforeend",'<div class="wr"><div><b>'+w[0]+"</b> "+w[3]+" "+w[4]+" 現在 "+w[5]+"</div><small>今天 "+w[6]+" · 🌇 "+sunset(w[1],w[2],DOY)+"</small></div>");
+  });
+}
+renderWx(WXCITIES);
+Promise.all(WXCITIES.map(async w=>{
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${w[1]}&longitude=${w[2]}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1`;
+  const r=await fetch(u);
+  if(!r.ok)throw new Error("wx");
+  const j=await r.json();
+  const[ic,lb]=wxDesc(j.current.weather_code);
+  const cur=Math.round(j.current.temperature_2m)+"°";
+  const lo=Math.round(j.daily.temperature_2m_min[0])+"°";
+  const hi=Math.round(j.daily.temperature_2m_max[0])+"°";
+  return[w[0],w[1],w[2],ic,lb,cur,`${lo} / ${hi}`];
+})).then(renderWx).catch(()=>{});
 /* rate */
 $("rate").value=ld("rate",0.2072);
 function conv(f){const r=+$("rate").value||0,tx=$("tax").checked?1.1:1;
