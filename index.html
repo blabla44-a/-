@@ -49,7 +49,7 @@ nav button[aria-current=true]{background:var(--tile)}
 nav button.sos{color:var(--red)}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.days button{flex:none;border:3px solid var(--bl);background:var(--row);color:var(--ink);border-radius:16px;padding:4px 12px;font:inherit;font-size:14px;text-align:center;cursor:pointer}
+.days button{flex:none;border:2px solid var(--bl);background:var(--row);color:var(--ink);border-radius:12px;padding:2px 9px;font:inherit;font-size:11px;line-height:1.25;text-align:center;cursor:pointer}
 .days button b{display:block}
 .days button[aria-pressed=true]{background:var(--bl);color:var(--bg)}
 .map{border:3px solid var(--bl);border-radius:22px;overflow:hidden;background:var(--map)}
@@ -60,19 +60,19 @@ svg.m{display:block;width:100%;height:auto}
 .tag{display:inline-block;font-size:13px;border-radius:10px;padding:0 10px;color:#fff}
 .tm{font-weight:700;color:var(--g);margin-left:8px}
 #info h3{font:500 15px/1.4 "Noto Sans TC",sans-serif;margin:6px 0}
-#info p{margin:6px 0 12px;font-size:12px}
-.btn{display:inline-block;background:var(--g);color:var(--bg);text-decoration:none;border-radius:12px;padding:8px 16px;font-size:15px;font-weight:500}
-.li button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;border-radius:14px;cursor:pointer}
+#info p{margin:6px 0 12px;font-size:13px}
+.btn{display:inline-block;background:var(--g);color:var(--bg);text-decoration:none;border-radius:12px;padding:7px 14px;font-size:13px;font-weight:500}
+.li button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border-radius:14px;font-size:13px;cursor:pointer}
 .li button[aria-current=true]{background:var(--sage)}
-.li .n{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
-.li .t{font-size:14px;color:var(--mute);min-width:46px}
+.li .n{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.li .t{font-size:13px;color:var(--mute);min-width:44px}
 details{background:var(--row);border-radius:20px;padding:4px 8px;margin-bottom:12px}
 summary{cursor:pointer;padding:10px 8px;font-weight:700;font-size:13px}
 summary small{font-weight:400;color:var(--mute);margin-left:8px;font-size:14px}
 .sosr{display:flex;justify-content:space-between;align-items:center;background:var(--row);border-radius:18px;padding:14px 16px;margin-bottom:10px;gap:10px}
 .sosr a{color:var(--red);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
 .hot p{margin:8px 0;font-size:12px}
-.gd{margin:2px 10px 12px 48px}.gd[hidden]{display:none}.gd p{margin:0 0 8px;font-size:12px}.gd .mut{font-size:11px}.gd a{margin-right:12px}.gd .btn{padding:5px 12px;font-size:12px}.gd a:not(.btn){color:var(--g);font-size:12px}
+.gd{margin:2px 10px 12px 48px}.gd[hidden]{display:none}.gd p{margin:0 0 8px;font-size:13px}.gd .mut{font-size:11px}.gd a{margin-right:12px}.gd .btn{padding:5px 12px;font-size:12px}.gd a:not(.btn){color:var(--g);font-size:12px}
 
 :root{--gold:#CDBA83;--gt:#9A7B3A;--teal:#90332A;--rd:#C0402A;--nv:#5A2A22;--wm:#E6D9BC;--mr:#90332A}
 nav div{grid-template-columns:repeat(6,1fr)!important;padding:8px 4px 6px!important}
@@ -135,13 +135,12 @@ header h1{color:var(--g)}
 .pill{color:#fff;border-radius:999px;padding:0 10px;font-weight:700;font-size:12px}
 .pill.w{background:var(--row);color:var(--ink);border:1px solid var(--gold)}
 .tr{cursor:pointer}.nvp{flex-basis:100%;margin:4px 0 6px 34px}.nvp[hidden]{display:none}.nvp .btn{display:block;text-align:center;font-size:12px}
-.tr .tx{font-size:12px}.tr small{flex-basis:100%;margin-left:34px;color:var(--mute);font-size:11px}
+.tr .tx{font-size:13px}.tr small{flex-basis:100%;margin-left:34px;color:var(--mute);font-size:12px}
 .stk{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,61px));z-index:4;background:var(--bg);padding:8px 0}
-.stk .days{margin-bottom:8px;padding-bottom:0}
-.stk svg.m{height:22vh}
-#list>div{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--hh,61px) + 22vh + 70px)}
-#shop,#shop .sh b,#shop .sh button,#shop .bd,#shop .gh b,#shop .gh button,#shop .gb,#shop .rb,#shop input,#shop select,#shop textarea,
-#lug,#lug .sh b,#lug .sh button,#lug .bd,#lug .gh b,#lug .gh button,#lug .gb,#lug .rb,#lug .nb,#lug input,#lug select,#lug textarea{font-size:12px}
+.days{gap:6px}.stk{padding:6px 0}.stk .days{margin-bottom:6px;padding-bottom:0}
+.stk svg.m{height:19vh}
+#list>div{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--hh,61px) + 19vh + 56px)}
+#shop,#shop .sh b,#shop .sh button,#shop .bd,#shop .gh b,#shop .gh button,#shop .gb,#shop .rb,#shop input,#shop select,#shop textarea{font-size:12px}
 #shop .nb{font-size:18px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;align-items:start}
 .sm2{padding:12px;margin:0;border-radius:20px}
@@ -188,7 +187,6 @@ header h1{color:var(--g)}
 .lug-row .lug-act button:hover{background:var(--wm);color:var(--ink)}
 .lug-ed{padding:8px 12px 10px;margin:-4px 0 4px;border:1.5px dashed var(--gold);border-radius:12px;background:var(--card);display:flex;flex-direction:column;gap:6px}
 .lug-ed input{font-size:12px;padding:6px 10px}
-#shop .sh b, #lug .sh b { font-size: 16px !important; }
 </style></head>
 <body><div class="wrap">
 <header><svg viewBox="0 0 32 32"><path d="M4 15 16 4l12 11M7 14v13h18V14M12 27v-8h8v8"/></svg><h1>2027 京都 • 大阪</h1><span class="dot"></span></header>
@@ -486,8 +484,8 @@ r.tabIndex=0;r.setAttribute("role","button");r.setAttribute("aria-expanded","fal
  (FD.post||[]).forEach(e=>L.appendChild(flRow(e)));if(pin&&si>=0)L.children[si+npre].scrollIntoView({block:"nearest",behavior:"smooth"})}
 /* shared data layer */
 let DB=null,RO=false;
-const DEFG=["Uniqlo","GU","藥妝"];
-const DEF_LUG_G=["證件/文件","隨身","藥袋","盥洗用具","保養品","彩妝品","雜物"];
+const DEFG=["Uniqlo","GU","藥妝","資生堂","天橋立","銀閣寺"];
+const DEF_LUG_G=["證件/文件","隨身","藥袋","盥洗用具","保養品","彩妝品","雜物","@cosme"];
 const DEF_LUG_SEED=[
   ["證件/文件","護照"],
   ["證件/文件","簽證/入境卡"],
@@ -574,7 +572,7 @@ function drawShop(){
 }
 function drawLug(){
  const N=LG.it.length,Dn=LG.it.filter(x=>x.d).length,lgl=LGL();
- let h=sync()+'<div class="pn2"><div class="sh"><b>🧳 行李清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="lcol" aria-label="全部收合">↑</button><button data-a="lexp" aria-label="全部展開">↓</button><button data-a="lpst">批次貼上</button></div>';
+ let h=sync()+'<div class="pn2"><div class="sh"><b>🧳 行李準備清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="lcol" aria-label="全部收合">↑</button><button data-a="lexp" aria-label="全部展開">↓</button><button data-a="lpst">批次貼上</button></div>';
  if(UI.lpst)h+='<div style="padding:12px"><textarea id="lpt" rows="4" style="width:100%" placeholder="一行一個行李項目，會加入下方選的群組"></textarea><button class="gb" data-a="lpok" style="margin-top:8px">加入</button></div>';
  h+='<div class="ad"><input id="lng" placeholder="新增分類群組名稱..."><button class="gb" data-a="lag">新增群組</button></div>';
  h+='<div class="ai"><select id="lag">'+opts(LG.g,UI.lcur)+'</select><input id="lan" placeholder="行李項目名稱"><input id="laq" placeholder="數量／備註（選填）"><button class="nb" data-a="lai">+</button></div>';
