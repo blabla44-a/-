@@ -568,7 +568,7 @@ function drawShop(){
    (v?'<button data-a="up" data-v="'+gi+'"'+(gi==0?" disabled":"")+'>↑</button><button data-a="dn" data-v="'+gi+'"'+(gi==SH.g.length-1?" disabled":"")+'>↓</button><i data-a="dg" data-v="'+gi+'">×</i>':"")+"</div>";
   if(op)h+='<div class="gr">'+its.map(x=>{
    const id=esc(x.id);
-   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已購買"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量／顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="預估/購買金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註（可貼商品連結）">'+esc(x.m||"")+"</textarea></div>";
+   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已購買"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量／顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註">'+esc(x.m||"")+"</textarea></div>";
   }).join("")+"</div>";
   h+="</div>";
  });
