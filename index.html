@@ -562,14 +562,14 @@ function drawShop(){
  let h=sync()+'<div class="pn2"><div class="sh"><b>🛍️ 購物清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="col" aria-label="全部收合">↑</button><button data-a="exp" aria-label="全部展開">↓</button><button data-a="pst">批次貼上</button></div>';
  if(UI.pst)h+='<div style="padding:12px"><textarea id="pt" rows="4" style="width:100%" placeholder="一行一個商品，會加入下方選的群組"></textarea><button class="gb" data-a="pok" style="margin-top:8px">加入</button></div>';
  h+='<div class="ad"><input id="ng" placeholder="新增分類群組名稱..."><button class="gb" data-a="ag">新增群組</button></div>';
- h+='<div class="ai"><select id="ag">'+opts(SH.g,UI.cur)+'</select><input id="an" placeholder="商品名稱"><input id="aq" placeholder="數量／顏色／備註"><button class="nb" data-a="ai">+</button></div>';
+ h+='<div class="ai"><select id="ag">'+opts(SH.g,UI.cur)+'</select><input id="an" placeholder="商品名稱"><input id="aq" placeholder="數量/顏色/備註"><button class="nb" data-a="ai">+</button></div>';
  gl.forEach(([nm,v],gi)=>{
   const its=SH.it.filter(x=>x.g==v),op=OPN[v||"_"];
   h+='<div class="gp"><div class="gh" data-a="tg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
    (v?'<button data-a="up" data-v="'+gi+'"'+(gi==0?" disabled":"")+'>↑</button><button data-a="dn" data-v="'+gi+'"'+(gi==SH.g.length-1?" disabled":"")+'>↓</button><i data-a="dg" data-v="'+gi+'">×</i>':"")+"</div>";
   if(op)h+='<div class="gr">'+its.map(x=>{
    const id=esc(x.id);
-   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已購買"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量／顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="預估/購買金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註（可貼商品連結）">'+esc(x.m||"")+"</textarea></div>";
+   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已購買"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量/顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註">'+esc(x.m||"")+"</textarea></div>";
   }).join("")+"</div>";
   h+="</div>";
  });
@@ -581,7 +581,7 @@ function drawLug(){
  let h=sync()+'<div class="pn2"><div class="sh"><b>🧳 行李清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="lcol" aria-label="全部收合">↑</button><button data-a="lexp" aria-label="全部展開">↓</button><button data-a="lpst">批次貼上</button></div>';
  if(UI.lpst)h+='<div style="padding:12px"><textarea id="lpt" rows="4" style="width:100%" placeholder="一行一個行李項目，會加入下方選的群組"></textarea><button class="gb" data-a="lpok" style="margin-top:8px">加入</button></div>';
  h+='<div class="ad"><input id="lng" placeholder="新增分類群組名稱..."><button class="gb" data-a="lag">新增群組</button></div>';
- h+='<div class="ai"><select id="lag">'+opts(LG.g,UI.lcur)+'</select><input id="lan" placeholder="行李項目名稱"><input id="laq" placeholder="數量／顏色／備註"><button class="nb" data-a="lai">+</button></div>';
+ h+='<div class="ai"><select id="lag">'+opts(LG.g,UI.lcur)+'</select><input id="lan" placeholder="行李項目名稱"><input id="laq" placeholder="數量/顏色/備註"><button class="nb" data-a="lai">+</button></div>';
  lgl.forEach(([nm,v],gi)=>{
   const its=LG.it.filter(x=>x.g==v),op=LOPN[v||"_"];
   h+='<div class="gp"><div class="gh" data-a="ltg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
@@ -589,7 +589,7 @@ function drawLug(){
   if(op)h+='<div class="lug-list">'+its.map(x=>{
    const id=esc(x.id),sub=[x.q,x.m].filter(Boolean).join(" · "),ed=UI.led==x.id;
    return '<div class="lug-row'+(x.d?" dn":"")+'"><input type="checkbox" data-a="lck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已準備"><div class="lug-txt"><span class="lug-nm">'+esc(x.n)+'</span>'+(sub?'<span class="lug-sub">'+esc(sub)+"</span>":"")+'</div><div class="lug-act"><button data-a="led" data-id="'+id+'" aria-label="編輯">✎</button><button data-a="ldi" data-id="'+id+'" aria-label="刪除">×</button></div></div>'+
-    (ed?'<div class="lug-ed"><input data-lf="n" data-id="'+id+'" placeholder="項目名稱" value="'+esc(x.n||"")+'"><input data-lf="q" data-id="'+id+'" placeholder="數量／規格" value="'+esc(x.q||"")+'"><input data-lf="m" data-id="'+id+'" placeholder="備註" value="'+esc(x.m||"")+'"></div>':"");
+    (ed?'<div class="lug-ed"><input data-lf="n" data-id="'+id+'" placeholder="項目名稱" value="'+esc(x.n||"")+'"><input data-lf="q" data-id="'+id+'" placeholder="數量/規格" value="'+esc(x.q||"")+'"><input data-lf="m" data-id="'+id+'" placeholder="備註" value="'+esc(x.m||"")+'"></div>':"");
   }).join("")+"</div>";
   h+="</div>";
  });
