@@ -432,40 +432,38 @@ function drawItin(pin){
  const L=$("list");L.innerHTML="";renderTb();const FD=FL[di]||{},npre=(FD.pre||[]).length;(FD.pre||[]).forEach(e=>L.appendChild(flRow(e)));
  const rowEls=[];
  S.forEach((p,i)=>{const w=document.createElement("div"),b=document.createElement("button"),on=i==si;if(on)b.setAttribute("aria-current","true");
-  b.innerHTML=(EDIT?'<span class="drag-h" title="拖拉移動">☰</span>':"")+'<span class="n" style="background:'+T[p[4]][1]+'">'+(i+1)+'</span><span class="t">'+p[3]+"</span><span></span>";
+  b.innerHTML='<span class="drag-h" title="拖拉移動">☰</span><span class="n" style="background:'+T[p[4]][1]+'">'+(i+1)+'</span><span class="t">'+p[3]+"</span><span></span>";
   b.lastChild.textContent=p[0];if(STAY[p[0]]){const m=document.createElement("em");m.className="st";m.textContent=" "+STAY[p[0]];b.lastChild.appendChild(m)}
   b.onclick=e=>{if(e.target.closest(".drag-h"))return;si=on?-1:i;drawItin()};
-  if(EDIT){
-   w.draggable=true;
-   w.ondragstart=e=>{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i));w.classList.add("dragging")};
-   w.ondragend=()=>{w.classList.remove("dragging");rowEls.forEach(el=>el.classList.remove("drag-over"))};
-   w.ondragover=e=>{e.preventDefault();rowEls.forEach(el=>el.classList.remove("drag-over"));w.classList.add("drag-over")};
-   w.ondrop=e=>{e.preventDefault();const fromIdx=+e.dataTransfer.getData("text/plain");rowEls.forEach(el=>el.classList.remove("drag-over"));if(!isNaN(fromIdx)&&fromIdx!==i)moveAt(di,fromIdx,i)};
-   const hnd=b.querySelector(".drag-h");
-   hnd.onpointerdown=e=>{
-    e.preventDefault();hnd.setPointerCapture(e.pointerId);w.classList.add("dragging");
-    let targetIdx=i;
-    const onMove=ev=>{
-     rowEls.forEach(el=>el.classList.remove("drag-over"));
-     targetIdx=i;
-     rowEls.forEach((el,idx)=>{const r=el.getBoundingClientRect();if(ev.clientY<r.top+r.height/2&&targetIdx===i)targetIdx=idx});
-     if(ev.clientY>rowEls[rowEls.length-1].getBoundingClientRect().bottom)targetIdx=S.length-1;
-     if(rowEls[targetIdx])rowEls[targetIdx].classList.add("drag-over");
-    };
-    const onUp=()=>{
-     hnd.releasePointerCapture(e.pointerId);
-     hnd.removeEventListener("pointermove",onMove);
-     hnd.removeEventListener("pointerup",onUp);
-     hnd.removeEventListener("pointercancel",onUp);
-     w.classList.remove("dragging");
-     rowEls.forEach(el=>el.classList.remove("drag-over"));
-     if(targetIdx!==i)moveAt(di,i,targetIdx);
-    };
-    hnd.addEventListener("pointermove",onMove);
-    hnd.addEventListener("pointerup",onUp);
-    hnd.addEventListener("pointercancel",onUp);
+  w.draggable=true;
+  w.ondragstart=e=>{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i));w.classList.add("dragging")};
+  w.ondragend=()=>{w.classList.remove("dragging");rowEls.forEach(el=>el.classList.remove("drag-over"))};
+  w.ondragover=e=>{e.preventDefault();rowEls.forEach(el=>el.classList.remove("drag-over"));w.classList.add("drag-over")};
+  w.ondrop=e=>{e.preventDefault();const fromIdx=+e.dataTransfer.getData("text/plain");rowEls.forEach(el=>el.classList.remove("drag-over"));if(!isNaN(fromIdx)&&fromIdx!==i)moveAt(di,fromIdx,i)};
+  const hnd=b.querySelector(".drag-h");
+  hnd.onpointerdown=e=>{
+   e.preventDefault();hnd.setPointerCapture(e.pointerId);w.classList.add("dragging");
+   let targetIdx=i;
+   const onMove=ev=>{
+    rowEls.forEach(el=>el.classList.remove("drag-over"));
+    targetIdx=i;
+    rowEls.forEach((el,idx)=>{const r=el.getBoundingClientRect();if(ev.clientY<r.top+r.height/2&&targetIdx===i)targetIdx=idx});
+    if(ev.clientY>rowEls[rowEls.length-1].getBoundingClientRect().bottom)targetIdx=S.length-1;
+    if(rowEls[targetIdx])rowEls[targetIdx].classList.add("drag-over");
    };
-  }
+   const onUp=()=>{
+    hnd.releasePointerCapture(e.pointerId);
+    hnd.removeEventListener("pointermove",onMove);
+    hnd.removeEventListener("pointerup",onUp);
+    hnd.removeEventListener("pointercancel",onUp);
+    w.classList.remove("dragging");
+    rowEls.forEach(el=>el.classList.remove("drag-over"));
+    if(targetIdx!==i)moveAt(di,i,targetIdx);
+   };
+   hnd.addEventListener("pointermove",onMove);
+   hnd.addEventListener("pointerup",onUp);
+   hnd.addEventListener("pointercancel",onUp);
+  };
   w.appendChild(b);rowEls.push(w);if(EDIT)w.appendChild(editBar(di,i,p,S.length));
   if(on){const g=document.createElement("div");g.className="gd";const I=INFO[di+":"+p[0]]||INFO[p[0]]||["",""];const q=document.createElement("p");q.textContent=I[0];const r=document.createElement("p");r.className="mut";r.textContent=I[1];
    const a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";a.textContent="Google 地圖";a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p[0]+" 日本");if(I[0])g.append(q);if(I[1])g.append(r);g.append(a);w.appendChild(g)}
