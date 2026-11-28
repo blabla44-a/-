@@ -102,7 +102,7 @@ nav button{font-size:10px!important}nav button span{font-size:20px!important}
 .nm{display:flex;gap:6px;align-items:center;margin:8px 0;font-weight:500;min-width:0}
 .nm span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.nm input{flex:none;width:18px;height:18px}
 .ic.dn .nm span{text-decoration:line-through;color:var(--mute)}
-.ic input:not([type=checkbox]),.ic textarea{width:100%;margin-bottom:6px;font-size:10px}
+.ic input:not([type=checkbox]),.ic textarea{width:100%;margin-bottom:6px;font-size:10.5px}
 .ic textarea{height:52px;resize:none}
 .ad{display:flex;gap:8px;padding:14px 12px 10px;border-bottom:2px dashed var(--gold)}.ad input{flex:1}
 .ai{display:flex;flex-wrap:wrap;gap:8px;padding:12px}.ai select{flex:1 1 35%}.ai input{flex:2 1 55%}.ai input+input{flex:1 1 70%}
@@ -140,8 +140,9 @@ header h1{color:var(--g)}
 .days{gap:6px}.stk{padding:6px 0}.stk .days{margin-bottom:6px;padding-bottom:0}
 .stk svg.m{height:19vh}
 #list>div{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--hh,61px) + 19vh + 56px)}
-#shop,#shop .sh button,#shop .bd,#shop .gh b,#shop .gh button,#shop .gb,#shop .rb,#shop input,#shop select,#shop textarea{font-size:12px}
+#shop,#lug,#shop .sh button,#lug .sh button,#shop .bd,#lug .bd,#shop .gh b,#lug .gh b,#shop .gh button,#lug .gh button,#shop .gb,#lug .gb,#shop .rb,#lug .rb,#shop input,#lug input,#shop select,#lug select,#shop textarea,#lug textarea{font-size:13px}
 #shop .sh b,#lug .sh b{font-size:16px}
+#shop .gh small,#lug .gh small,#shop .gh i,#lug .gh i{font-size:13px}
 #shop .nb{font-size:20px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;align-items:start}
 .sm2{padding:12px;margin:0;border-radius:20px}
@@ -248,7 +249,7 @@ const D=[
 ["永觀堂",35.0147,135.7948,"15:00","s","門票 1,000 円。"],
 ["南禪寺",35.0113,135.7943,"16:00","s","方丈庭園、三門、南禪院、天授庵，門票 500 円。車程約 11 分鐘。"],
 ["八坂神社・祇園・花見小路",35.0036,135.7785,"17:00","s","步行約 10 分鐘到晚餐地點。"],
-["Kyo Unawa Honten",35.003,135.764,"18:00","f","Kyo Unawa Honten，鰻魚飯。"],
+["Kyo Unawa Honten 京うな和 四条堺町",35.003,135.764,"18:00","f","Kyo Unawa Honten，鰻魚飯。"],
 ["Anko Inn 鳳凰苑 京都の伝統町家",34.9975,135.76,"19:30","h",AK]]},
 {l:"Day 3",d:"1/20 三",n:"二條城、三十三間堂、伏見稻荷，京阪電車與計程車移動。",s:[
 ["Ito Okashi 京都 いとおかし",34.999,135.748,"08:30","f","Ito Okashi。搭 9 或 50 號市巴士到二條城前，約 10–11 分鐘。"],
@@ -490,7 +491,7 @@ r.tabIndex=0;r.setAttribute("role","button");r.setAttribute("aria-expanded","fal
 /* shared data layer */
 let DB=null,RO=false;
 const DEFG=["Uniqlo","GU","藥妝","資生堂","天橋立","銀閣寺"];
-const DEF_LUG_G=["證件/文件","隨身","藥袋","盥洗用具","保養品","彩妝品","雜物"];
+const DEF_LUG_G=["證件/文件","隨身","藥袋","盥洗用具","保養品","彩妝品","雜物","@cosme"];
 const DEF_LUG_SEED=[
   ["證件/文件","護照"],
   ["證件/文件","簽證/入境卡"],
@@ -561,14 +562,14 @@ function drawShop(){
  let h=sync()+'<div class="pn2"><div class="sh"><b>🛍️ 購物清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="col" aria-label="全部收合">↑</button><button data-a="exp" aria-label="全部展開">↓</button><button data-a="pst">批次貼上</button></div>';
  if(UI.pst)h+='<div style="padding:12px"><textarea id="pt" rows="4" style="width:100%" placeholder="一行一個商品，會加入下方選的群組"></textarea><button class="gb" data-a="pok" style="margin-top:8px">加入</button></div>';
  h+='<div class="ad"><input id="ng" placeholder="新增分類群組名稱..."><button class="gb" data-a="ag">新增群組</button></div>';
- h+='<div class="ai"><select id="ag">'+opts(SH.g,UI.cur)+'</select><input id="an" placeholder="商品名稱"><input id="aq" placeholder="數量/顏色/備註"><button class="nb" data-a="ai">+</button></div>';
+ h+='<div class="ai"><select id="ag">'+opts(SH.g,UI.cur)+'</select><input id="an" placeholder="商品名稱"><input id="aq" placeholder="數量／顏色／備註"><button class="nb" data-a="ai">+</button></div>';
  gl.forEach(([nm,v],gi)=>{
   const its=SH.it.filter(x=>x.g==v),op=OPN[v||"_"];
   h+='<div class="gp"><div class="gh" data-a="tg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
    (v?'<button data-a="up" data-v="'+gi+'"'+(gi==0?" disabled":"")+'>↑</button><button data-a="dn" data-v="'+gi+'"'+(gi==SH.g.length-1?" disabled":"")+'>↓</button><i data-a="dg" data-v="'+gi+'">×</i>':"")+"</div>";
   if(op)h+='<div class="gr">'+its.map(x=>{
    const id=esc(x.id);
-   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已購買"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量/顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註">'+esc(x.m||"")+"</textarea></div>";
+   return '<div class="ic'+(x.d?" dn":"")+'"><i class="x" data-a="di" data-id="'+id+'">×</i><div class="im">'+(x.i?'<img src="'+esc(x.i)+'" alt="">':"🛍️")+'<label class="ed">✎<input type="file" accept="image/*" hidden data-a="img" data-id="'+id+'"></label></div><div class="nm"><input type="checkbox" data-a="ck" data-id="'+id+'"'+(x.d?" checked":"")+' aria-label="已購買"><span>'+esc(x.n)+'</span></div><input data-f="q" data-id="'+id+'" placeholder="數量／顏色" value="'+esc(x.q||"")+'"><input data-f="p" data-id="'+id+'" inputmode="decimal" placeholder="預估/購買金額" value="'+esc(x.p||"")+'"><textarea data-f="m" data-id="'+id+'" placeholder="備註（可貼商品連結）">'+esc(x.m||"")+"</textarea></div>";
   }).join("")+"</div>";
   h+="</div>";
  });
@@ -580,7 +581,7 @@ function drawLug(){
  let h=sync()+'<div class="pn2"><div class="sh"><b>🧳 行李清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="lcol" aria-label="全部收合">↑</button><button data-a="lexp" aria-label="全部展開">↓</button><button data-a="lpst">批次貼上</button></div>';
  if(UI.lpst)h+='<div style="padding:12px"><textarea id="lpt" rows="4" style="width:100%" placeholder="一行一個行李項目，會加入下方選的群組"></textarea><button class="gb" data-a="lpok" style="margin-top:8px">加入</button></div>';
  h+='<div class="ad"><input id="lng" placeholder="新增分類群組名稱..."><button class="gb" data-a="lag">新增群組</button></div>';
- h+='<div class="ai"><select id="lag">'+opts(LG.g,UI.lcur)+'</select><input id="lan" placeholder="行李項目名稱"><input id="laq" placeholder="數量／備註（選填）"><button class="nb" data-a="lai">+</button></div>';
+ h+='<div class="ai"><select id="lag">'+opts(LG.g,UI.lcur)+'</select><input id="lan" placeholder="行李項目名稱"><input id="laq" placeholder="數量／顏色／備註"><button class="nb" data-a="lai">+</button></div>';
  lgl.forEach(([nm,v],gi)=>{
   const its=LG.it.filter(x=>x.g==v),op=LOPN[v||"_"];
   h+='<div class="gp"><div class="gh" data-a="ltg" data-v="'+gi+'"><span class="g-arr">'+(op?"▼":"►")+"</span><b>"+esc(nm)+"</b><small>("+its.filter(x=>x.d).length+"/"+its.length+")</small>"+
