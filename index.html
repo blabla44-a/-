@@ -484,8 +484,8 @@ r.tabIndex=0;r.setAttribute("role","button");r.setAttribute("aria-expanded","fal
  (FD.post||[]).forEach(e=>L.appendChild(flRow(e)));if(pin&&si>=0)L.children[si+npre].scrollIntoView({block:"nearest",behavior:"smooth"})}
 /* shared data layer */
 let DB=null,RO=false;
-const DEFG=["Uniqlo","GU","藥妝","資生堂","天橋立","銀閣寺"];
-const DEF_LUG_G=["證件/文件","隨身","藥袋","盥洗用具","保養品","彩妝品","雜物","@cosme"];
+const DEFG=["Uniqlo","GU","藥妝"];
+const DEF_LUG_G=["證件/文件","隨身","藥袋","盥洗用具","保養品","彩妝品","雜物"];
 const DEF_LUG_SEED=[
   ["證件/文件","護照"],
   ["證件/文件","簽證/入境卡"],
@@ -572,7 +572,7 @@ function drawShop(){
 }
 function drawLug(){
  const N=LG.it.length,Dn=LG.it.filter(x=>x.d).length,lgl=LGL();
- let h=sync()+'<div class="pn2"><div class="sh"><b>🧳 行李準備清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="lcol" aria-label="全部收合">↑</button><button data-a="lexp" aria-label="全部展開">↓</button><button data-a="lpst">批次貼上</button></div>';
+ let h=sync()+'<div class="pn2"><div class="sh"><b>🧳 行李清單</b><span class="bd">'+Dn+"/"+N+'</span><button data-a="lcol" aria-label="全部收合">↑</button><button data-a="lexp" aria-label="全部展開">↓</button><button data-a="lpst">批次貼上</button></div>';
  if(UI.lpst)h+='<div style="padding:12px"><textarea id="lpt" rows="4" style="width:100%" placeholder="一行一個行李項目，會加入下方選的群組"></textarea><button class="gb" data-a="lpok" style="margin-top:8px">加入</button></div>';
  h+='<div class="ad"><input id="lng" placeholder="新增分類群組名稱..."><button class="gb" data-a="lag">新增群組</button></div>';
  h+='<div class="ai"><select id="lag">'+opts(LG.g,UI.lcur)+'</select><input id="lan" placeholder="行李項目名稱"><input id="laq" placeholder="數量／備註（選填）"><button class="nb" data-a="lai">+</button></div>';
